@@ -15,7 +15,7 @@ import {
   Upload as UploadIcon,
   X,
 } from 'lucide-react';
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { NavLink, useLocation, useParams } from 'react-router-dom';
 import { useReveal, useScrollProgress } from '../lib/motion';
 import { canAdminister, useSession } from '../lib/session';
@@ -85,6 +85,14 @@ export function Shell({ children }: { children: ReactNode }) {
   const matterId = useActiveMatterId();
   const [mobileOpen, setMobileOpen] = useState(false);
   const location = useLocation();
+  const [compact, setCompact] = useState(false);
+  useEffect(() => { setMobileOpen(false); }, [location.pathname]);
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKey = (event: KeyboardEvent) => { if (event.key === 'Escape') setMobileOpen(false); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [mobileOpen]);
   useScrollProgress();
 
   // One reveal root for the whole app, re-swept on navigation. A view opts a section
@@ -189,9 +197,9 @@ export function Shell({ children }: { children: ReactNode }) {
   );
 
   return (
-    <div className="glass-workspace flex min-h-screen bg-slate-50">
-      <aside className="hidden w-64 shrink-0 lg:block">
-        <div className="fixed inset-y-0 w-64">{sidebar}</div>
+    <div className={cn("glass-workspace studio-workspace flex min-h-screen bg-slate-50", compact && "studio-compact")}>
+      <aside className="studio-rail hidden w-64 shrink-0 lg:block">
+        <div className="studio-rail-inner fixed inset-y-0 w-64">{sidebar}</div>
       </aside>
 
       {mobileOpen && (
@@ -229,6 +237,8 @@ export function Shell({ children }: { children: ReactNode }) {
             <Menu className="size-5" />
           </button>
 
+          <button type="button" className="studio-density hidden lg:inline-flex" onClick={() => setCompact(!compact)} aria-pressed={compact}>{compact ? "Comfortable view" : "Compact view"}</button>
+          <span className="hidden text-xs font-semibold uppercase tracking-widest text-slate-500 sm:block">Legal Studio</span>
           <div className="ml-auto flex items-center gap-3">
             <div className="hidden text-right sm:block">
               <p className="text-sm font-semibold text-slate-900">{user?.full_name}</p>
