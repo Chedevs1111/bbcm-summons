@@ -45,11 +45,11 @@ export function Dashboard() {
   return (
     <div className="mx-auto max-w-6xl">
       <Card className="reveal mb-6 overflow-hidden">
-        <div className="bg-gradient-to-r from-navy-900 to-navy-800 px-6 py-8">
+        <div className="glass-hero bg-gradient-to-r from-navy-900 to-navy-800 px-6 py-10 sm:px-8">
           <p className="text-xs font-semibold uppercase tracking-wider text-gold-400">
             BBCM Summons
           </p>
-          <h1 className="mt-1 text-2xl font-bold text-white">Welcome back, {surname}</h1>
+          <h1 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">Welcome back, {surname}</h1>
           <p className="mt-1 max-w-lg text-sm text-slate-300">
             Create a new divorce matter to get started with AI-powered document generation.
           </p>
@@ -71,7 +71,7 @@ export function Dashboard() {
         </div>
         <ol className="grid gap-3 sm:grid-cols-3 lg:grid-cols-5">
           {STEPS.map((step, index) => (
-            <li key={step.title} className="rounded-lg border border-slate-200 p-4">
+            <li key={step.title} className="glass-step rounded-xl border border-slate-200 p-4">
               <div className="mb-2 flex items-center gap-2 text-gold-600">
                 <span className="grid size-6 place-items-center rounded-full bg-gold-100 text-xs font-bold">
                   {index + 1}
