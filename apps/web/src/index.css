@@ -208,3 +208,57 @@ body {
     display: none !important;
   }
 }
+
+/* Liquid glass workspace — deliberately excluded from printed court documents. */
+@media screen {
+  .glass-workspace { background: #e9eef5; background-image: radial-gradient(ellipse at 12% 8%, #d5e3f6 0, transparent 48%), radial-gradient(ellipse at 92% 25%, #f5e8c7 0, transparent 43%), linear-gradient(145deg,#f5f8fc,#dce7f4); background-attachment: fixed; }
+  .glass-sidebar { background: linear-gradient(155deg,rgba(37,59,90,.98),rgba(12,23,43,.98) 65%,rgba(29,45,66,.98)); box-shadow: inset -1px 0 rgba(255,255,255,.16), 8px 0 32px #172d4d18; }
+  .glass-sidebar nav a[aria-current="page"] { background: linear-gradient(120deg,#f7e7ad22,#ffffff0b); box-shadow: inset 0 1px 0 #ffffff25,0 4px 16px #0002; }
+  .glass-header { background: rgba(249,251,255,.84); backdrop-filter: blur(24px) saturate(155%); -webkit-backdrop-filter: blur(24px) saturate(155%); box-shadow: 0 5px 24px #172d4d0a,inset 0 1px #fff; }
+  .glass-card { border-radius: 20px; background: linear-gradient(145deg,rgba(255,255,255,.96),rgba(247,250,255,.83)); border: 1px solid rgba(255,255,255,.92); box-shadow: 0 8px 30px #243b6210,inset 0 1px 0 #fff; }
+  .glass-card:hover { box-shadow: 0 12px 32px #243b621a,inset 0 1px 0 #fff; }
+  .glass-control { border-radius: 11px; background-color: rgba(255,255,255,.94); box-shadow: inset 0 1px 3px #172d4d08; min-height: 42px; }
+  .glass-button { border-radius: 12px; min-height: 40px; }
+  .glass-primary { background: linear-gradient(145deg,#f7e7ad,#d9b54a 58%,#c9a227); color: #211b0e; border: 1px solid #b68d27; box-shadow: inset 0 1px #fff9,0 4px 12px #8a6a1530; }
+  .glass-primary:hover:not(:disabled) { background: linear-gradient(145deg,#fff0bd,#e3c04b 60%,#c9a227); }
+  .glass-hero { position: relative; isolation: isolate; overflow: hidden; background: linear-gradient(120deg,#101e35,#254466 64%,#182b45); }
+  .glass-hero::after { content: ''; position: absolute; z-index:-1; pointer-events:none; width: 70%; height: 170%; right:-18%; top:-50%; border-radius: 50%; background: radial-gradient(ellipse,#c9a22735,transparent 67%); animation: glass-drift 14s ease-in-out infinite alternate; }
+  .glass-login { background: radial-gradient(ellipse at 15% 15%,#33577c,transparent 58%),radial-gradient(ellipse at 85% 85%,#725c302e,transparent 45%),#0f172a; }
+  .glass-login .glass-card { background: linear-gradient(145deg,#fff,#eaf0f8); box-shadow: 0 24px 80px #0005,inset 0 1px #fff; }
+  .glass-step { background: linear-gradient(140deg,#ffffffb8,#e8eff980); transition: box-shadow .2s,transform .2s; }
+  @media (hover:hover) and (prefers-reduced-motion:no-preference) { .glass-step:hover { transform: translateY(-3px); box-shadow: 0 8px 20px #172d4d15; } }
+  @keyframes glass-drift { to { transform: translate(-12%,12%) rotate(12deg); } }
+  @media (prefers-reduced-motion:reduce) { .glass-hero::after { animation:none; } }
+  @media (forced-colors:active) { .glass-primary,.glass-card,.glass-control { border:1px solid CanvasText; } }
+}
+
+/* Legal Studio V3 */
+@media screen {
+ .studio-workspace { background-image:radial-gradient(ellipse at 5% 4%,#cbdcf5 0,transparent 47%),radial-gradient(ellipse at 92% 6%,#e8dbbb 0,transparent 42%),linear-gradient(135deg,#edf2fa,#dbe4f0); }
+ .studio-workspace .glass-sidebar { border-radius:22px; margin:12px 0 12px 12px; height:calc(100% - 24px); background:linear-gradient(150deg,#253a57,#0c1629 70%); box-shadow:0 20px 48px #10233e38,inset 0 1px #ffffff26; }
+ .studio-workspace .glass-header { margin:12px 16px 0; border:1px solid #ffffffa8; border-radius:18px; top:10px; }
+ .studio-workspace main { padding-top:24px; }
+ .studio-dashboard .glass-card { border-radius:24px; box-shadow:0 10px 32px #22395a12,inset 0 1px #fff; }
+ .studio-eyebrow { font-size:10px; font-weight:800; letter-spacing:.18em; color:#52617a; }
+ .studio-date,.studio-density { align-items:center; gap:8px; background:#ffffffb8; color:#334155; border:1px solid #fff; border-radius:999px; padding:8px 12px; font-size:12px; }
+ .studio-date { display:inline-flex; }
+ .studio-density { cursor:pointer; }
+ .studio-hero { min-height:230px; background:radial-gradient(ellipse at 90% 20%,#5d7699 0,transparent 50%),linear-gradient(125deg,#101a2f,#263d5d); }
+ .studio-hero:before { content:''; position:absolute; z-index:-1; inset:0; pointer-events:none; background:repeating-linear-gradient(115deg,transparent 0 36px,#ffffff09 37px 38px); mask-image:linear-gradient(90deg,transparent,#000); }
+ .studio-cta,.studio-hero-link { display:inline-flex; align-items:center; gap:9px; padding:12px 16px; border-radius:13px; font-size:13px; font-weight:700; }
+ .studio-cta { background:linear-gradient(135deg,#fff0bc,#c9a227); color:#241c0e; box-shadow:inset 0 1px #fff,0 8px 24px #0003; }
+ .studio-hero-link { background:#ffffff12; border:1px solid #ffffff35; color:#fff; }
+ .studio-hero-link:hover { background:#ffffff24; }
+ .studio-metric { position:relative; overflow:hidden; }
+ .studio-metric:after { content:''; pointer-events:none; position:absolute; right:-24px; top:-40px; width:110px; height:110px; border:1px solid #9aafca38; border-radius:50%; box-shadow:0 0 0 12px #9aafca10,0 0 0 24px #9aafca0c; }
+ .studio-track { height:12px; border-radius:20px; background:#dbe4ef; overflow:hidden; }
+ .studio-track>div { height:100%; border-radius:20px; background:linear-gradient(90deg,#9b7620,#e6c865); transition:width .5s ease; }
+ .studio-shortcut { width:100%; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:11px 13px; border:1px solid #cbd5e1; background:#ffffff90; border-radius:12px; color:#24354e; font-size:13px; font-weight:600; text-align:left; cursor:pointer; }
+ .studio-shortcut:hover { background:#fff; border-color:#b59b57; }
+ .studio-compact main { padding-top:12px; }
+ .studio-compact .studio-dashboard .glass-card { border-radius:14px; }
+ .studio-compact .studio-hero { min-height:0; padding-top:20px; padding-bottom:20px; }
+ @media(min-width:1024px){ .studio-workspace .studio-rail { width:270px; } .studio-workspace .studio-rail-inner { width:258px; } }
+ @media(max-width:1023px){ .studio-workspace .glass-sidebar { margin:8px; height:calc(100% - 16px); } .studio-workspace .glass-header { margin:8px 8px 0; } }
+ @media(prefers-reduced-motion:reduce){ .studio-track>div { transition:none; } }
+}

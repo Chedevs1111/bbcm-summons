@@ -15,7 +15,7 @@ import {
   Upload as UploadIcon,
   X,
 } from 'lucide-react';
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { NavLink, useLocation, useParams } from 'react-router-dom';
 import { useReveal, useScrollProgress } from '../lib/motion';
 import { canAdminister, useSession } from '../lib/session';
@@ -85,6 +85,14 @@ export function Shell({ children }: { children: ReactNode }) {
   const matterId = useActiveMatterId();
   const [mobileOpen, setMobileOpen] = useState(false);
   const location = useLocation();
+  const [compact, setCompact] = useState(false);
+  useEffect(() => { setMobileOpen(false); }, [location.pathname]);
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKey = (event: KeyboardEvent) => { if (event.key === 'Escape') setMobileOpen(false); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [mobileOpen]);
   useScrollProgress();
 
   // One reveal root for the whole app, re-swept on navigation. A view opts a section
@@ -145,7 +153,7 @@ export function Shell({ children }: { children: ReactNode }) {
   };
 
   const sidebar = (
-    <div className="flex h-full flex-col bg-navy-900">
+    <div className="glass-sidebar flex h-full flex-col bg-navy-900">
       <div className="flex items-center gap-3 border-b border-navy-800 px-5 py-4">
         <div className="mark-sheen grid size-10 shrink-0 place-items-center rounded-lg border border-gold-500/55 bg-navy-950 shadow-[0_6px_16px_-8px_rgba(201,162,39,0.8)]">
           <span className="goldtext font-serif text-lg font-bold">BS</span>
@@ -169,7 +177,7 @@ export function Shell({ children }: { children: ReactNode }) {
           if (items.length === 0) return null;
           return (
             <div key={group.heading}>
-              <p className="px-3 pb-1 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+              <p className="px-3 pb-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
                 {group.heading}
               </p>
               <div className="space-y-0.5">{items}</div>
@@ -189,9 +197,9 @@ export function Shell({ children }: { children: ReactNode }) {
   );
 
   return (
-    <div className="flex min-h-screen bg-slate-50">
-      <aside className="hidden w-64 shrink-0 lg:block">
-        <div className="fixed inset-y-0 w-64">{sidebar}</div>
+    <div className={cn("glass-workspace studio-workspace flex min-h-screen bg-slate-50", compact && "studio-compact")}>
+      <aside className="studio-rail hidden w-64 shrink-0 lg:block">
+        <div className="studio-rail-inner fixed inset-y-0 w-64">{sidebar}</div>
       </aside>
 
       {mobileOpen && (
@@ -220,7 +228,7 @@ export function Shell({ children }: { children: ReactNode }) {
           className="scroll-progress pointer-events-none fixed inset-x-0 top-0 z-50 h-0.5 no-print"
         />
 
-        <header className="sticky top-0 z-30 flex items-center gap-3 border-b border-slate-200 bg-white/85 px-4 py-3 backdrop-blur transition-shadow duration-300 no-print [html[data-scrolled='1']_&]:bg-white [html[data-scrolled='1']_&]:shadow-md">
+        <header className="glass-header sticky top-0 z-30 flex items-center gap-3 border-b border-slate-200 bg-white/85 px-4 py-3 backdrop-blur transition-shadow duration-300 no-print [html[data-scrolled='1']_&]:bg-white [html[data-scrolled='1']_&]:shadow-md">
           <button
             onClick={() => setMobileOpen(true)}
             aria-label="Open navigation"
@@ -229,6 +237,8 @@ export function Shell({ children }: { children: ReactNode }) {
             <Menu className="size-5" />
           </button>
 
+          <button type="button" className="studio-density hidden lg:inline-flex" onClick={() => setCompact(!compact)} aria-pressed={compact}>{compact ? "Comfortable view" : "Compact view"}</button>
+          <span className="hidden text-xs font-semibold uppercase tracking-widest text-slate-500 sm:block">Legal Studio</span>
           <div className="ml-auto flex items-center gap-3">
             <div className="hidden text-right sm:block">
               <p className="text-sm font-semibold text-slate-900">{user?.full_name}</p>

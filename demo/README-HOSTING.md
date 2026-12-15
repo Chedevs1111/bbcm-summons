@@ -48,7 +48,7 @@ posting it in a Slack message to yourself.
 This is a **demonstration**. It runs entirely in the browser on a snapshot of real
 generated output, so the screens, the pleadings and the bundle index are genuine.
 
-It is **not the working application**. Nothing is saved, any password signs you in, and
+It is **not the working application**. Nothing is saved, there is no sign-in, and
 the buttons that would produce a file — Download PDF, Issue, DOCX — show a message
 instead. The parts that make the real system trustworthy are all server-side and are
 deliberately absent here: per-firm access control, password verification, rate limiting

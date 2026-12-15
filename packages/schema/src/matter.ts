@@ -95,7 +95,7 @@ export const partySchema = z.object({
 export type Party = z.infer<typeof partySchema>;
 
 export const childSchema = z.object({
-  id: z.string().uuid().optional(),
+  id: z.guid().optional(),
   full_name: z.string().trim().min(1, 'Child name is required'),
   surname: optionalString,
   id_number: saIdNumber.optional().default(''),
@@ -107,7 +107,7 @@ export const childSchema = z.object({
 export type Child = z.infer<typeof childSchema>;
 
 export const assetSchema = z.object({
-  id: z.string().uuid().optional(),
+  id: z.guid().optional(),
   description: z.string().trim().min(1, 'Description is required'),
   category: z
     .enum(['immovable', 'vehicle', 'business', 'investment', 'household', 'other'])
@@ -122,7 +122,7 @@ export const assetSchema = z.object({
 export type Asset = z.infer<typeof assetSchema>;
 
 export const liabilitySchema = z.object({
-  id: z.string().uuid().optional(),
+  id: z.guid().optional(),
   description: z.string().trim().min(1, 'Description is required'),
   creditor: optionalString,
   amount: money,
@@ -133,12 +133,12 @@ export type Liability = z.infer<typeof liabilitySchema>;
 /** Step 1 of the wizard — firm and court. */
 export const courtStepSchema = z.object({
   // No firm_id: the server takes it from the session. See routes/matters.ts.
-  branch_id: z.string().uuid().optional().nullable(),
-  attorney_id: z.string().uuid('Select the attorney handling the matter'),
+  branch_id: z.guid().optional().nullable(),
+  attorney_id: z.guid('Select the attorney handling the matter'),
   case_reference: optionalString,
   case_number: optionalString,
-  province: z.enum(PROVINCES, { errorMap: () => ({ message: 'Select a province' }) }),
-  court_type: z.enum(COURT_TYPES, { errorMap: () => ({ message: 'Select a court type' }) }),
+  province: z.enum(PROVINCES, { error: 'Select a province' }),
+  court_type: z.enum(COURT_TYPES, { error: 'Select a court type' }),
   court_name: z.string().trim().min(1, 'Select a court division'),
   is_contested: z.boolean().optional().default(false),
 });

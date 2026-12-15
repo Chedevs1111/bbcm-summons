@@ -1,6 +1,6 @@
 # Interactive demo
 
-A single-file, self-contained walkthrough of the app: sign in, dashboard, the generated
+A single-file, self-contained walkthrough of the app: dashboard, the generated
 pleadings, the court bundle, Service & Fees, and the client portal. No server, no build
 step, nothing saved. It runs on a snapshot of real data pulled from `wrangler dev` with
 the seeded database, so the document bodies and bundle index are genuine output rather
@@ -42,4 +42,4 @@ and `bbcm-summons-demo.html` are the same path, so writing to one clobbers the o
 The demo is a shell. Buttons like **Download PDF**, **Issue** and **DOCX** raise a toast
 instead of doing the work, because that work happens in the Worker. More importantly,
 none of the security is here and none of it can be — per-firm scoping, PBKDF2 password
-verification and rate limiting all live server-side. Any password signs you in.
+verification and rate limiting all live server-side. The demo has no sign-in at all; the real app always does.
