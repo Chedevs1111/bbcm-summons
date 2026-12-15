@@ -166,14 +166,6 @@
   .navitem:disabled { opacity:.34; cursor:not-allowed; }
   .navitem svg { width:17px; height:17px; flex:none; }
 
-  .rail__out {
-    display:flex; align-items:center; gap:11px; padding:13px 20px;
-    border:0; border-top:1px solid rgb(255 255 255 / .07);
-    background:transparent; color:#c3cee3; cursor:pointer; text-align:left;
-    transition:background var(--dur) var(--ease), color var(--dur) var(--ease);
-  }
-  .rail__out:hover { background:rgb(255 255 255 / .05); color:#fff; }
-
   .col { flex:1; min-width:0; display:flex; flex-direction:column; }
 
   /* Scroll progress — a gold hairline, the page's only persistent ornament. */
@@ -472,28 +464,6 @@
   .ix__n { color:var(--gold-600); font-size:12.5px; font-variant-numeric:tabular-nums; font-weight:650; }
   .ix__p { font-variant-numeric:tabular-nums; color:var(--ink-2); font-size:13px; }
 
-  /* ---------- Sign in ---------- */
-  .signin {
-    min-height:100vh; display:grid; place-items:center; padding:24px;
-    background:
-      radial-gradient(1000px 460px at 14% -10%, rgb(201 162 39 / .16), transparent 58%),
-      radial-gradient(800px 420px at 92% 108%, rgb(43 59 90 / .8), transparent 60%),
-      var(--navy-950);
-  }
-  .signin__card {
-    width:100%; max-width:400px; padding:30px;
-    background:var(--surface); border:1px solid var(--line);
-    border-radius:16px; box-shadow:var(--shadow-lg);
-    display:flex; flex-direction:column; gap:16px;
-    animation:lift .6s var(--ease);
-  }
-  @keyframes lift { from { opacity:0; transform:translateY(18px) scale(.985); } }
-  .signin__brand { display:flex; align-items:center; gap:13px; }
-  .demo-hint {
-    font-size:12px; color:var(--ink-3); background:var(--raised);
-    border:1px dashed var(--line); border-radius:9px; padding:10px 12px;
-  }
-
   /* ---------- Toast / demo bar ---------- */
   .toasts { position:fixed; right:20px; bottom:20px; z-index:80; display:flex; flex-direction:column; gap:9px; }
   .toast {
@@ -519,45 +489,130 @@
     .hero { padding:24px; }
     .hero h1 { font-size:24px; }
   }
+  /* ==================================================================
+     Liquid glass. Three parts make the material: a coloured ground for
+     the glass to bend, a blurred and saturated backdrop, and a bright
+     top edge with a darker lower one, as light catches a real pane.
+     Court documents (.paper, .a4) stay solid white: they are pages.
+     ================================================================== */
+  :root {
+    --g-fill:linear-gradient(150deg,rgb(255 255 255 / .72),rgb(255 255 255 / .46));
+    --g-solid:rgb(255 255 255 / .62);
+    --g-edge:rgb(255 255 255 / .85);
+    --g-rim:inset 0 1px 0 rgb(255 255 255 / .95), inset 0 -1px 0 rgb(80 105 150 / .12);
+    --g-drop:0 14px 40px -18px rgb(24 44 84 / .34);
+    --ink-3:#53607a; --ink-4:#5f6c86; --gold-600:#80600f;
+    --blur:blur(22px) saturate(170%);
+    --a:#b9d0f7; --b:#f3dfa6; --c:#cfd3f5;
+    --r:20px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --g-fill:linear-gradient(150deg,rgb(130 160 220 / .17),rgb(90 115 170 / .08));
+      --g-solid:rgb(16 26 46 / .62); --g-edge:rgb(190 210 255 / .17);
+      --g-rim:inset 0 1px 0 rgb(220 232 255 / .2), inset 0 -1px 0 rgb(0 0 0 / .3);
+      --g-drop:0 18px 44px -18px rgb(0 0 0 / .75);
+      --ink-3:#a3b3d0; --ink-4:#93a4c3; --gold-600:#e3c04b;
+      --a:#1d3d77; --b:#5c4713; --c:#2c2a66;
+    }
+  }
+  :root[data-theme="dark"] {
+    --g-fill:linear-gradient(150deg,rgb(130 160 220 / .17),rgb(90 115 170 / .08));
+    --g-solid:rgb(16 26 46 / .62); --g-edge:rgb(190 210 255 / .17);
+    --g-rim:inset 0 1px 0 rgb(220 232 255 / .2), inset 0 -1px 0 rgb(0 0 0 / .3);
+    --g-drop:0 18px 44px -18px rgb(0 0 0 / .75);
+    --ink-3:#a3b3d0; --ink-4:#93a4c3; --gold-600:#e3c04b;
+    --a:#1d3d77; --b:#5c4713; --c:#2c2a66;
+  }
+
+  body::before {
+    content:""; position:fixed; inset:-15%; z-index:-1; pointer-events:none;
+    background:
+      radial-gradient(38% 42% at 22% 22%, var(--a), transparent 70%),
+      radial-gradient(34% 38% at 82% 18%, var(--b), transparent 70%),
+      radial-gradient(44% 46% at 70% 82%, var(--c), transparent 70%),
+      var(--ground);
+    animation:drift 26s ease-in-out infinite alternate;
+  }
+  @keyframes drift { to { transform:translate3d(3%,-3%,0) scale(1.07); } }
+
+  .card, .tile, .step, .topbar, .demobar {
+    background:var(--g-fill); border:1px solid var(--g-edge);
+    box-shadow:var(--g-rim), var(--g-drop);
+    -webkit-backdrop-filter:var(--blur); backdrop-filter:var(--blur);
+  }
+  .card:hover, .tile:hover { box-shadow:var(--g-rim), 0 22px 48px -18px rgb(24 44 84 / .44); }
+  .card { overflow:clip; }
+  .step[data-on="1"] { box-shadow:var(--g-rim), 0 0 0 3px rgb(201 162 39 / .2); }
+
+  .app { gap:16px; padding:14px; }
+  .rail {
+    top:14px; height:calc(100vh - 28px); border-radius:26px; overflow:hidden;
+    background:linear-gradient(160deg,rgb(38 60 98 / .9),rgb(11 20 40 / .94) 70%);
+    border:1px solid rgb(255 255 255 / .16);
+    box-shadow:inset 0 1px 0 rgb(255 255 255 / .28), 0 26px 60px -24px rgb(10 22 48 / .7);
+    -webkit-backdrop-filter:var(--blur); backdrop-filter:var(--blur);
+  }
+  .rail__group > p, .rail__sub, .rail__firm p:first-child { color:#9fb0d0; }
+  .navitem { border-radius:13px; }
+  .navitem[aria-current="page"] {
+    background:linear-gradient(130deg,rgb(247 231 173 / .22),rgb(255 255 255 / .06));
+    box-shadow:inset 0 1px 0 rgb(255 255 255 / .28), 0 6px 18px -8px rgb(0 0 0 / .5);
+  }
+  .demobar { border-radius:18px; margin-bottom:10px; padding:9px 16px; }
+  .topbar { top:14px; border-radius:20px; padding:10px 16px; }
+  .topbar[data-lifted="1"] { background:var(--g-fill); box-shadow:var(--g-rim), var(--g-drop); }
+  main { padding:22px 4px 60px; }
+
+  .hero {
+    border-radius:28px; border-color:rgb(255 255 255 / .2);
+    background:
+      radial-gradient(90% 140% at 92% -10%, rgb(227 192 75 / .42), transparent 55%),
+      radial-gradient(70% 120% at 8% 120%, rgb(92 140 226 / .45), transparent 60%),
+      linear-gradient(145deg,#0b1630,#1b3157);
+    box-shadow:inset 0 1px 0 rgb(255 255 255 / .35), 0 30px 60px -28px rgb(10 22 48 / .75);
+  }
+  .btn {
+    border-radius:999px;
+    box-shadow:inset 0 1px 0 rgb(255 255 255 / .75), inset 0 -2px 4px rgb(90 64 8 / .22), 0 8px 20px -10px rgb(138 106 21 / .8);
+  }
+  .btn--ghost, .btn--ghost:hover {
+    background:var(--g-solid); border-color:var(--g-edge); box-shadow:var(--g-rim);
+    -webkit-backdrop-filter:var(--blur); backdrop-filter:var(--blur);
+  }
+  .btn--ghost:hover { border-color:var(--gold-400); }
+  .input, select.input, .editor { background:var(--g-solid); border-radius:13px; }
+  .drop, .ocr, .chip, .lettermark { background:var(--g-solid); }
+  .row:hover, tbody tr:hover, .ix__r:hover { background:rgb(255 255 255 / .2); }
+  .toast { border-radius:16px; border:1px solid rgb(255 255 255 / .2); background:rgb(15 23 42 / .9); border-image:none; }
+
+  /* Below the desktop rail, the same navigation becomes a floating dock. */
+  @media (max-width:900px) {
+    .app { padding:10px; }
+    .rail {
+      display:block; position:fixed; z-index:60; top:auto; bottom:calc(10px + env(safe-area-inset-bottom));
+      left:10px; right:10px; width:auto; height:auto; border-radius:24px;
+    }
+    .rail__brand, .rail__firm, .rail__group > p { display:none; }
+    .rail__nav { flex-direction:row; gap:4px; padding:7px; overflow-x:auto; scrollbar-width:none; }
+    .rail__group, .rail__group > div { display:flex; gap:4px; flex:none; }
+    .navitem:disabled { display:none; }
+    .navitem { width:auto; min-height:44px; white-space:nowrap; padding:9px 14px; }
+    main { padding:14px 0 100px; }
+    .toasts { bottom:88px; }
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    .card, .tile, .step, .topbar, .demobar, .btn--ghost { background:var(--surface); -webkit-backdrop-filter:none; backdrop-filter:none; }
+    .rail { background:var(--navy-900); }
+  }
+  @media (prefers-reduced-motion: reduce) { body::before { animation:none; } }
 </style>
 
 <div class="progress" id="progress"></div>
 
-<!-- ============================ SIGN IN ============================ -->
-<div class="signin" id="signin">
-  <form class="signin__card" id="signinForm">
-    <div class="signin__brand">
-      <div class="mark"><b>BS</b></div>
-      <div>
-        <p class="wordmark goldtext" style="font-size:16px">BBCM Summons</p>
-        <p class="rail__sub" style="color:var(--ink-4)">Legal Document Generator</p>
-      </div>
-    </div>
-
-    <p style="color:var(--ink-3);font-size:13px">Secure login with encrypted document storage.</p>
-
-    <label class="field">
-      <span>Email</span>
-      <input class="input" type="email" id="email" value="demo@vdm-law.co.za" autocomplete="username">
-    </label>
-    <label class="field">
-      <span>Password</span>
-      <!-- Not the real seed password. Nothing verifies it here — there is no backend —
-           and a public demo should not carry a string that matches a real account. -->
-      <input class="input" type="password" id="password" value="any-password-works" autocomplete="off">
-    </label>
-
-    <button class="btn" type="submit" style="justify-content:center">Sign in</button>
-
-    <p class="demo-hint">
-      Demo build — credentials are pre-filled and any password is accepted. In the real
-      app this posts to the Worker, which verifies a PBKDF2 hash and rate-limits attempts.
-    </p>
-  </form>
-</div>
-
 <!-- ============================ APP ============================ -->
-<div class="app hidden" id="app">
+<div class="app" id="app">
   <aside class="rail">
     <div class="rail__brand">
       <div class="mark"><b>BS</b></div>
@@ -571,16 +626,12 @@
       <p id="railFirm">Van der Merwe &amp; Associates</p>
     </div>
     <nav class="rail__nav" id="nav"></nav>
-    <button class="rail__out" id="signout">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" width="17" height="17"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
-      Sign out
-    </button>
   </aside>
 
   <div class="col">
     <div class="demobar">
       <strong>Demo</strong>
-      <span>Everything runs in this page from a snapshot of the real app's data. Nothing is saved.</span>
+      <span>Open access, no sign-in. Sample data only, and nothing you type is saved.</span>
       <button class="btn btn--ghost btn--sm" id="themeBtn" style="margin-left:auto">Toggle theme</button>
     </div>
 
@@ -2127,20 +2178,6 @@ function draw() {
 
 /* ---------- events ---------- */
 
-document.getElementById('signinForm').addEventListener('submit', (e) => {
-  e.preventDefault();
-  document.getElementById('signin').classList.add('hidden');
-  document.getElementById('app').classList.remove('hidden');
-  drawNav();
-  draw();
-});
-
-document.getElementById('signout').addEventListener('click', () => {
-  document.getElementById('app').classList.add('hidden');
-  document.getElementById('signin').classList.remove('hidden');
-  Object.assign(state, { view:'dashboard', matterOpen:false, tab:'service', step:1, doc:0 });
-});
-
 document.getElementById('themeBtn').addEventListener('click', () => {
   const root = document.documentElement;
   const dark = root.getAttribute('data-theme') === 'dark'
@@ -2227,5 +2264,6 @@ document.addEventListener('click', (e) => {
 addEventListener('scroll', onScroll, { passive:true });
 addEventListener('resize', sweepReveals, { passive:true });
 reduced.addEventListener?.('change', () => draw());
-onScroll();
+drawNav();
+draw();
 </script>

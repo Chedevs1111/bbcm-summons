@@ -137,8 +137,8 @@ export const courtStepSchema = z.object({
   attorney_id: z.string().uuid('Select the attorney handling the matter'),
   case_reference: optionalString,
   case_number: optionalString,
-  province: z.enum(PROVINCES, { errorMap: () => ({ message: 'Select a province' }) }),
-  court_type: z.enum(COURT_TYPES, { errorMap: () => ({ message: 'Select a court type' }) }),
+  province: z.enum(PROVINCES, { error: 'Select a province' }),
+  court_type: z.enum(COURT_TYPES, { error: 'Select a court type' }),
   court_name: z.string().trim().min(1, 'Select a court division'),
   is_contested: z.boolean().optional().default(false),
 });
