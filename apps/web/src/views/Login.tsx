@@ -29,16 +29,16 @@ export function Login() {
   };
 
   return (
-    <div className="grid min-h-screen place-items-center bg-navy-900 px-4">
+    <div className="glass-login grid min-h-screen place-items-center bg-navy-900 px-4">
       <div className="w-full max-w-sm">
         <div className="mb-8 text-center">
-          <div className="mx-auto mb-4 grid size-14 place-items-center rounded-xl bg-gold-500 font-serif text-2xl font-bold text-white">
+          <div className="mark-sheen mx-auto mb-4 grid size-14 place-items-center rounded-xl bg-gold-500 font-serif text-2xl font-bold text-white">
             BS
           </div>
           <h1 className="text-2xl font-bold text-white">
             BBCM <span className="text-gold-400">Summons</span>
           </h1>
-          <p className="mt-1 text-sm text-slate-400">Secure login with encrypted document storage</p>
+          <p className="mt-1 text-sm text-slate-400">Sign in to your legal workspace</p>
         </div>
 
         <Card className="p-6">
@@ -78,7 +78,7 @@ export function Login() {
           </form>
         </Card>
 
-        <p className="mt-6 text-center text-xs text-slate-500">
+        <p className="mt-6 text-center text-xs text-slate-300">
           Access is logged. Matter data is confined to your firm.
         </p>
       </div>
