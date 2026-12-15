@@ -8,7 +8,7 @@ export function Card({ children, className }: { children: ReactNode; className?:
   return (
     <div
       className={cn(
-        'rounded-xl border border-slate-200 bg-white shadow-sm',
+        'glass-card rounded-xl border border-slate-200 bg-white shadow-sm',
         'transition-shadow duration-300 hover:shadow-md',
         className,
       )}
@@ -39,7 +39,7 @@ export function PageHeader({
 }
 
 const BUTTON_VARIANTS = {
-  primary: 'bg-gold-500 text-white hover:bg-gold-600 focus-visible:outline-gold-500',
+  primary: 'glass-primary bg-gold-500 text-white hover:bg-gold-600 focus-visible:outline-gold-500',
   secondary: 'bg-white text-slate-700 border border-slate-300 hover:bg-slate-50',
   ghost: 'text-slate-600 hover:bg-slate-100',
   danger: 'bg-red-600 text-white hover:bg-red-700 focus-visible:outline-red-600',
@@ -55,7 +55,7 @@ export function Button({
     <button
       {...props}
       className={cn(
-        'inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold',
+        'glass-button inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold',
         'transition duration-200 hover:-translate-y-px active:translate-y-0',
         'focus-visible:outline-2 focus-visible:outline-offset-2',
         // No lift while disabled — a control that moves reads as one that responds.
@@ -96,7 +96,7 @@ export function Field({
 }
 
 const CONTROL =
-  'w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 ' +
+  'glass-control w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 ' +
   'placeholder:text-slate-400 focus:border-gold-500 focus:outline-2 focus:outline-offset-0 focus:outline-gold-500/30';
 
 export function Input({ className, ...props }: InputHTMLAttributes<HTMLInputElement>) {
