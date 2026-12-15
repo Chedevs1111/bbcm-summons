@@ -1,0 +1,83 @@
+name: BBCM V3 full-stack release
+on:
+  push:
+    branches: [bbcm-legal-studio-v3]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+  deploy:
+    needs: verify
+    runs-on: ubuntu-latest
+    environment: bbcm-v3
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      V3_D1_ID: ${{ vars.V3_D1_ID }}
+      V3_KV_ID: ${{ vars.V3_KV_ID }}
+      V3_R2_BUCKET: ${{ vars.V3_R2_BUCKET }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Require isolated production resources
+        run: |
+          set -eu
+          for key in CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID V3_D1_ID V3_KV_ID V3_R2_BUCKET ANTHROPIC_API_KEY; do
+            if [ -z "${!key}" ]; then echo "::error::Missing release configuration: $key"; exit 1; fi
+          done
+          if [ "$V3_D1_ID" = "d8bf1ce3-efd5-4538-a96d-49b14feac1ef" ] || [ "$V3_KV_ID" = "e3a6a599f79346e5b88c7c3d06d59c91" ] || [ "$V3_R2_BUCKET" = "matter-documents" ]; then
+            echo "::error::V3 must use separate resources"; exit 1
+          fi
+          python3 - <<'PY'
+          import os,re
+          from pathlib import Path
+          for key in ['V3_D1_ID','V3_KV_ID']:
+              assert re.fullmatch(r'[a-fA-F0-9-]{32,36}',os.environ[key]), key
+          assert re.fullmatch(r'[a-z0-9-]{3,63}',os.environ['V3_R2_BUCKET'])
+          Path('apps/api/wrangler.v3.toml').write_text(f'''name = "bbcm-legal-studio-v3"
+          main = "src/index.ts"
+          compatibility_date = "2025-01-15"
+          compatibility_flags = ["nodejs_compat"]
+          workers_dev = true
+          [[d1_databases]]
+          binding = "DB"
+          database_name = "bbcm-legal-studio-v3"
+          database_id = "{os.environ['V3_D1_ID']}"
+          migrations_dir = "migrations"
+          [[kv_namespaces]]
+          binding = "SESSIONS"
+          id = "{os.environ['V3_KV_ID']}"
+          [[r2_buckets]]
+          binding = "DOCUMENTS"
+          bucket_name = "{os.environ['V3_R2_BUCKET']}"
+          [assets]
+          directory = "../web/dist"
+          binding = "ASSETS"
+          not_found_handling = "single-page-application"
+          [vars]
+          ENVIRONMENT = "production"
+          ''')
+          PY
+      - run: npm ci
+      - run: npm run build
+      - run: npx wrangler d1 migrations apply bbcm-legal-studio-v3 --remote --config apps/api/wrangler.v3.toml
+      - name: Configure extraction secret
+        run: printf '%s' "$ANTHROPIC_API_KEY" | npx wrangler secret put ANTHROPIC_API_KEY --config apps/api/wrangler.v3.toml
+      - name: Deploy full application
+        run: npx wrangler deploy --config apps/api/wrangler.v3.toml
