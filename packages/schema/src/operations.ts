@@ -54,7 +54,7 @@ export const SERVICE_MANNER_LABELS: Record<ServiceManner, string> = {
 };
 
 export const serviceEventSchema = z.object({
-  document_id: z.string().uuid().nullable().optional(),
+  document_id: z.guid().nullable().optional(),
   sheriff_office: z.string().trim().optional().default(''),
   sheriff_reference: z.string().trim().optional().default(''),
   service_address: z.string().trim().optional().default(''),

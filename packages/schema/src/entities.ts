@@ -274,7 +274,7 @@ export const createUserSchema = z.object({
   phone: z.string().trim().optional().default(''),
   role: z.enum(USER_ROLES),
   lpc_number: z.string().trim().optional().default(''),
-  branch_id: z.string().uuid().nullable().optional(),
+  branch_id: z.guid().nullable().optional(),
   password: z.string().min(12, 'Password must be at least 12 characters'),
 });
 
